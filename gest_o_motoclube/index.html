@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestão Financeira Motoclube</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="/system-core.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen" class="screen active">
+      <div class="login-card">
+        <div class="login-title">Acesso ao Sistema</div>
+        <form id="login-form">
+          <div class="field">
+            <input type="text" id="login-username" placeholder="Usuário" autocomplete="username" />
+          </div>
+          <div class="field">
+            <input type="password" id="login-password" placeholder="Senha" autocomplete="current-password" />
+          </div>
+          <div class="login-actions">
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </div>
+          <div id="login-error" class="error-msg"></div>
+        </form>
+        <form id="first-login-password-form" hidden>
+          <div class="login-title">Defina sua nova senha</div>
+          <p>Por segurança, crie uma senha pessoal para continuar.</p>
+          <div class="field">
+            <input type="password" id="first-login-new-password" placeholder="Nova senha: 8+ caracteres, letra, número e símbolo" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <input type="password" id="first-login-confirm-password" placeholder="Confirme a nova senha" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div id="first-login-password-error" class="error-msg" role="alert"></div>
+          <div class="login-actions">
+            <button type="submit" class="btn btn-primary">Salvar nova senha</button>
+            <button type="button" id="first-login-cancel" class="btn btn-ghost">Voltar</button>
+          </div>
+        </form>
+        <div class="login-hint">
+         <!-- Usuário: <span>admin</span> &mdash; Senha: <span>admin</span> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA PRINCIPAL -->
+    <div id="main-screen" class="screen">
+      <header class="top-bar">
+        <div class="top-left">
+          <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="app-name">Gestão Do Motoclube</div>
+        </div>
+        <div class="top-right">
+          <img id="current-user-photo" class="current-user-photo" alt="Foto do usuario" />
+          <span id="current-user-label"></span>
+          <button id="btn-logout" class="btn btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <nav id="main-navigation" class="tab-bar" aria-label="Menu principal">
+          <div class="mobile-nav-header">
+            <span>Navegação</span>
+            <button id="mobile-menu-close" class="mobile-menu-close" type="button" aria-label="Fechar menu">×</button>
+          </div>
+                  <button class="tab-btn active" data-tab="tab-inicio">INICIO</button>
+                  <button class="tab-btn" data-tab="tab-membros">MEMBROS</button>
+                  <button class="tab-btn" data-tab="tab-agenda">AGENDA</button>
+                  <button class="tab-btn" data-tab="tab-pagamentos">FINANCEIRO</button>
+                  <button class="tab-btn" data-tab="tab-vendas-grife">GRIFE</button>
+                  <button class="tab-btn" data-tab="tab-vendas-pub">PUB</button>
+                  <button class="tab-btn" data-tab="tab-relatorios">RELATÓRIOS</button>
+                  <button class="tab-btn" data-tab="tab-config">CONFIG.</button>
+        </nav>
+        <button id="navigation-backdrop" class="navigation-backdrop" type="button" aria-label="Fechar menu"></button>
+        <section class="tab-container">
+          <!-- INICIO -->
+          <div id="tab-inicio" class="tab-panel active">
+            <div id="dashboard-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 12px;">
+              <!-- RESUMO MEMBROS -->
+              <div id="dashboard-card-membros" class="panel" style="padding: 16px;">
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px;">Membros</div>
+                <div id="dashboard-membros" style="display: grid; gap: 8px;">
+                  <div><span style="opacity: 0.7;">Ativos:</span> <span id="stat-membros-ativos" style="font-weight: 600; font-size: 1.1rem;">0</span></div>
+                  <div><span style="opacity: 0.7;">Inativos:</span> <span id="stat-membros-inativos" style="font-weight: 600; font-size: 1.1rem;">0</span></div>
+                  <div><span style="opacity: 0.7;">Total:</span> <span id="stat-membros-total" style="font-weight: 600; font-size: 1.1rem;">0</span></div>
+                </div>
+              </div>
+              <!-- RESUMO FINANCEIRO -->
+              <div id="dashboard-card-financeiro" class="panel" style="padding: 16px;">
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px;">Financeiro (mês)</div>
+                <div id="dashboard-financeiro" style="display: grid; gap: 8px;">
+                  <div><span style="opacity: 0.7;">Receitas:</span> <span id="stat-receitas" style="font-weight: 600; font-size: 1.1rem; color: #4CAF50;">R$ 0</span></div>
+                  <div><span style="opacity: 0.7;">Mensalidades recebidas:</span> <span id="stat-receitas-mensalidade" style="font-weight: 600;">R$ 0</span></div>
+                  <div><span style="opacity: 0.7;">Grife:</span> <span id="stat-receitas-grife" style="font-weight: 600;">R$ 0</span></div>
+                  <div><span style="opacity: 0.7;">PUB:</span> <span id="stat-receitas-pub" style="font-weight: 600;">R$ 0</span></div>
+                  <div><span style="opacity: 0.7;">Despesas:</span> <span id="stat-despesas" style="font-weight: 600; font-size: 1.1rem; color: #f44336;">R$ 0</span></div>
+                  <div><span style="opacity: 0.7;">Saldo:</span> <span id="stat-saldo" style="font-weight: 600; font-size: 1.1rem;">R$ 0</span></div>
+                </div>
+              </div>
+              <!-- REUNIOES PROXIMAS -->
+              <div class="panel" style="padding: 16px; grid-column: 1 / -1;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                  <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7;">Próximas Reuniões</div>
+                  <button type="button" class="btn btn-secondary" style="font-size:0.72rem; padding:4px 10px;" onclick="switchTab('tab-agenda')">Ir para Agenda</button>
+                </div>
+                <div id="dashboard-reunioes" style="display: grid; gap: 8px; font-size: 0.85rem;">
+                  <div style="opacity: 0.7; text-align: center; padding: 12px;">Nenhuma reunião agendada</div>
+                </div>
+              </div>
+              <!-- ANIVERSARIANTES -->
+              <div class="panel" style="padding: 16px; grid-column: 1 / -1;">
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 12px;">Aniversariantes do Mês</div>
+                <div id="dashboard-aniversariantes" style="display: grid; gap: 8px;">
+                  <div style="opacity: 0.7; text-align: center; padding: 12px;">Nenhum aniversariante</div>
+                </div>
+              </div>
+              <!-- ÚLTIMAS VENDAS -->
+              <div id="dashboard-card-vendas" class="panel" style="padding: 16px; grid-column: 1 / -1;">
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 12px;">Últimas Vendas</div>
+                <div id="dashboard-vendas" style="display: grid; gap: 8px; font-size: 0.85rem;">
+                  <div style="opacity: 0.7; text-align: center; padding: 12px;">Nenhuma venda registrada</div>
+                </div>
+              </div>
+              <!-- ATALHOS RÁPIDOS -->
+              <div id="dashboard-card-atalhos" class="panel" style="padding: 16px; grid-column: 1 / -1;">
+                <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; opacity: 0.7; margin-bottom: 12px;">Atalhos Rápidos</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;">
+                  <button type="button" class="btn btn-primary" onclick="switchTab('tab-membros')">Cadastro Membro</button>
+                  <button type="button" class="btn btn-primary" onclick="switchTab('tab-pagamentos')">Pagamentos</button>
+                  <button type="button" class="btn btn-primary" onclick="switchTab('tab-vendas-grife')">Vender Grife</button>
+                  <button type="button" class="btn btn-primary" onclick="switchTab('tab-vendas-pub')">Vender Pub</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ABA MEMBROS -->
+          <div id="tab-membros" class="tab-panel">
+            <div id="member-actions-panel" class="panel member-actions-panel">
+              <button type="button" id="btn-novo-membro" class="btn btn-primary">Novo Membro</button>
+              <input type="text" id="member-search" class="input" placeholder="Buscar por nome, apelido ou sede..." />
+              <div id="member-observacao-alert" class="member-observacao-alert" style="display:none;"></div>
+            </div>
+            <div class="panel list-panel">
+              <div class="list-body" id="member-list"></div>
+            </div>
+            <!-- MODAL DE CADASTRO DE MEMBRO -->
+            <div id="member-form-modal" class="modal-overlay">
+              <div class="modal-card" style="max-width:1100px;">
+                <div class="modal-header">
+                  <strong id="member-form-modal-title">Novo Membro</strong>
+                  <button type="button" id="member-form-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <form id="member-form" class="form-grid">
+                  <input type="hidden" id="member-id" />
+                  <div class="field">
+                    <label>Nome</label>
+                    <input type="text" id="member-nome" />
+                  </div>
+                  <div class="field">
+                    <label>Apelido <span style="color:red">*</span></label>
+                    <input type="text" id="member-codinome" required />
+                  </div>
+                  <div class="field">
+                    <label>Nome / Apelido do Padrinho</label>
+                    <input type="text" id="member-padrinho" />
+                  </div>
+                  <div class="field">
+                    <label>Patente <span style="color:red">*</span></label>
+                    <select id="member-patente" required>
+                      <option value="">Selecione</option>
+                      <option>PR</option><option>VP</option><option>DDE</option><option>SA</option><option>DSE</option><option>ADM</option><option>DR</option><option>SD</option><option>ADM-R</option><option>CME</option><option>DME</option><option>FIN</option><option>CRM</option><option>CTR</option><option>NOMAD</option><option>ESC</option><option>ME</option><option>PP</option><option>PA</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Data de Nascimento</label>
+                    <input type="date" id="member-nascimento" />
+                  </div>
+                  <div class="field">
+                    <label>Data de Entrada</label>
+                    <input type="date" id="member-entrada" />
+                  </div>
+                  <div class="field">
+                    <label>Celular</label>
+                    <input type="tel" id="member-celular" placeholder="(XX) XXXXX-XXXX" />
+                  </div>
+                  <div class="field">
+                    <label>Sede Regional</label>
+                    <select id="member-sede">
+                      <option value="">Selecione</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Cidade</label>
+                    <input type="text" id="member-cidade" />
+                  </div>
+                  <div class="field">
+                    <label>Estado</label>
+                    <select id="member-estado">
+                      <option value="">Selecione</option>
+                      <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label>RUA/AV./TRAV</label>
+                    <input type="text" id="member-endereco" />
+                  </div>
+                  <div class="field">
+                    <label>Nº</label>
+                    <input type="text" id="member-numero" />
+                  </div>
+                  <div class="field">
+                    <label>Complemento</label>
+                    <input type="text" id="member-complemento" />
+                  </div>
+                  <div class="field">
+                    <label>Bairro</label>
+                    <input type="text" id="member-bairro" />
+                  </div>
+                  <div class="field">
+                    <label>CEP</label>
+                    <input type="text" id="member-cep" placeholder="00000-000" />
+                  </div>
+                  <div class="field">
+                    <label>E-mail</label>
+                    <input type="email" id="member-email" />
+                  </div>
+                  <div class="field">
+                    <label>CNH</label>
+                    <input type="text" id="member-cnh" />
+                  </div>
+                  <div class="field">
+                    <label>Categoria</label>
+                    <input type="text" id="member-cnh-categoria" placeholder="Ex.: A, B, AB, AD" />
+                  </div>
+                  <div class="field">
+                    <label>CPF <span style="color:red">*</span></label>
+                    <input type="text" id="member-cpf" required placeholder="000.000.000-00" />
+                  </div>
+                  <div class="field">
+                    <label>Redes Sociais</label>
+                    <input type="text" id="member-redes" placeholder="Instagram, Facebook, WhatsApp..." />
+                  </div>
+                  <div class="field full">
+                    <label>Observação</label>
+                    <textarea id="member-observacao" rows="3" placeholder="Anotações importantes para acompanhamento administrativo..."></textarea>
+                  </div>
+                  <div class="field">
+                    <label>Status</label>
+                    <select id="member-status">
+                      <option value="Ativo">Ativo</option>
+                      <option value="Inativo">Inativo</option>
+                      <option value="Ex-membro">Ex-membro</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Foto do Membro</label>
+                    <input type="file" id="member-photo" accept="image/*" />
+                  </div>
+                  <div class="field full">
+                    <label>Prévia da Foto</label>
+                    <img id="member-photo-preview" style="max-width:120px;max-height:120px;display:none;border-radius:6px;border:1px solid #333;" />
+                  </div>
+                  <!-- SEÇÃO MOTO / TRICICLO -->
+                  <div class="field full" style="margin-top:18px;margin-bottom:0;text-align:center;font-size:1.2rem;font-weight:600;">Moto / Triciclo</div>
+                  <div class="field full">
+                    <label>Possui moto ou triciclo?</label>
+                    <div style="display:flex;gap:20px;margin-top:6px;">
+                      <label style="display:flex;align-items:center;gap:6px;font-weight:normal;">
+                        <input type="radio" name="member-possui-moto" id="member-possui-moto-sim" value="sim" onchange="toggleMotoFields()" /> Sim
+                      </label>
+                      <label style="display:flex;align-items:center;gap:6px;font-weight:normal;">
+                        <input type="radio" name="member-possui-moto" id="member-possui-moto-nao" value="nao" onchange="toggleMotoFields()" checked /> Não
+                      </label>
+                    </div>
+                  </div>
+                  <div id="moto-fields" style="display:none;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+                    <div class="field">
+                      <label>Marca</label>
+                      <input type="text" id="member-moto-marca" />
+                    </div>
+                    <div class="field">
+                      <label>Modelo</label>
+                      <input type="text" id="member-moto-modelo" />
+                    </div>
+                    <div class="field">
+                      <label>Ano</label>
+                      <input type="number" id="member-moto-ano" min="1900" max="2100" placeholder="Ex.: 2023" />
+                    </div>
+                    <div class="field">
+                      <label>Placa</label>
+                      <input type="text" id="member-moto-placa" placeholder="ABC-1234" style="text-transform:uppercase;" />
+                    </div>
+                    <div class="field">
+                      <label>Cor</label>
+                      <input type="text" id="member-moto-cor" />
+                    </div>
+                  </div>
+                  <div class="field full" style="margin-top:18px;margin-bottom:0;text-align:center;font-size:1.2rem;font-weight:600;">Dados Médicos</div>
+                  <div class="field">
+                    <label>Tipo Sanguíneo</label>
+                    <select id="member-sangue">
+                      <option value="">Selecione</option>
+                      <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Alergias</label>
+                    <input type="text" id="member-alergias" />
+                  </div>
+                  <div class="field">
+                    <label>Medicações</label>
+                    <input type="text" id="member-medicacoes" />
+                  </div>
+                  <div class="field">
+                    <label>Condições Médicas</label>
+                    <input type="text" id="member-condicoes" />
+                  </div>
+                  <div class="field">
+                    <label>Contato de Emergência</label>
+                    <input type="text" id="member-contato-emergencia" />
+                  </div>
+                  <div class="field">
+                    <label>Telefone de Emergência</label>
+                    <input type="tel" id="member-telefone-emergencia" placeholder="(XX) XXXXX-XXXX" />
+                  </div>
+                  <div class="field">
+                    <label>CNS</label>
+                    <input type="text" id="member-cns" />
+                  </div>
+                  <div class="field">
+                    <label>Parentesco</label>
+                    <input type="text" id="member-parentesco" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" id="member-cancel" class="btn btn-secondary">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div id="member-view-modal" class="modal-overlay">
+              <div class="modal-card" style="max-width:1060px;">
+                <div class="modal-header">
+                  <strong>Consulta do Membro</strong>
+                  <button type="button" id="member-view-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <div id="member-view-content" class="member-view-content"></div>
+                <div class="form-actions" style="margin-top:10px;">
+                  <button type="button" id="member-view-edit" class="btn btn-primary">Editar</button>
+                  <button type="button" id="member-view-reset-password" class="btn btn-secondary">Redefinir Senha</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA AGENDA -->
+          <div id="tab-agenda" class="tab-panel">
+            <div class="panel" style="padding: 16px; margin-bottom: 12px;">
+              <form id="agenda-form" class="form-grid">
+                <input type="hidden" id="agenda-id" />
+                <div class="field">
+                  <label>Título da Reunião <span style="color:red">*</span></label>
+                  <input type="text" id="agenda-titulo" required placeholder="Ex.: Reunião de Diretoria" />
+                </div>
+                <div class="field">
+                  <label>Data <span style="color:red">*</span></label>
+                  <input type="date" id="agenda-data" required />
+                </div>
+                <div class="field">
+                  <label>Hora <span style="color:red">*</span></label>
+                  <input type="time" id="agenda-hora" required />
+                </div>
+                <div class="field">
+                  <label>Local <span style="color:red">*</span></label>
+                  <input type="text" id="agenda-local" required placeholder="Ex.: Sede Regional" />
+                </div>
+                <div class="field">
+                  <label>Responsável</label>
+                  <input type="text" id="agenda-responsavel" placeholder="Nome do responsável" />
+                </div>
+                <div class="field">
+                  <label>Status</label>
+                  <select id="agenda-status">
+                    <option value="Agendada">Agendada</option>
+                    <option value="Realizada">Realizada</option>
+                    <option value="Cancelada">Cancelada</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label>Participantes</label>
+                  <input type="text" id="agenda-participantes" placeholder="Ex.: Diretoria, Tesouraria, Comunicação" />
+                </div>
+                <div class="field full">
+                  <label>Pauta / Observações</label>
+                  <input type="text" id="agenda-descricao" placeholder="Assuntos da reunião" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar Reunião</button>
+                  <button type="button" id="agenda-cancel" class="btn btn-secondary">Cancelar</button>
+                </div>
+              </form>
+            </div>
+            <div class="panel member-actions-panel">
+              <input type="text" id="agenda-search" class="input" placeholder="Buscar reunião por título, local ou responsável..." />
+            </div>
+            <div class="panel list-panel">
+              <div class="list-body" id="agenda-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+          <!-- PAGAMENTOS MENSALIDADE -->
+          <div id="tab-pagamentos" class="tab-panel">
+            <div id="payment-actions-panel" class="panel member-actions-panel">
+              <button type="button" id="payment-open-form" class="btn btn-primary">
+                Mensalidade
+              </button>
+              <button type="button" id="payment-open-expenses" class="btn btn-secondary">
+                Despesas
+              </button>
+              <button type="button" id="payment-status-search-open" class="btn btn-secondary">
+                Busca de Mensalidades
+              </button>
+            </div>
+
+            <div id="payment-entry-modal" class="modal-overlay">
+              <div class="modal-card">
+                <div class="modal-header">
+                  <strong>Mensalidade</strong>
+                  <button type="button" id="payment-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <form id="payment-form" class="form-grid">
+                  <input type="hidden" id="payment-id" />
+                  <div class="field">
+                    <label>Membro</label>
+                    <select id="payment-member"></select>
+                  </div>
+                  <div class="field">
+                    <label>Competência (mês/ano)</label>
+                    <input type="month" id="payment-competencia" />
+                  </div>
+                  <div class="field">
+                    <label>Data Pagamento</label>
+                    <input type="date" id="payment-data" />
+                  </div>
+                  <div class="field">
+                    <label>Quantidade de mensalidades pagas</label>
+                    <input type="number" id="payment-months" min="1" step="1" value="1" />
+                  </div>
+                  <div class="field">
+                    <label>Valor</label>
+                    <input type="number" id="payment-valor" step="0.01" />
+                  </div>
+                  <div class="field full">
+                    <small>Ao informar mais de uma, cada competência a partir do mês selecionado será registrada como paga e ficará fora das próximas cobranças.</small>
+                  </div>
+                  <div class="field full">
+                    <label>Observação</label>
+                    <input type="text" id="payment-observacao" />
+                  </div>
+                  <div class="field full">
+                    <label>Comprovante</label>
+                    <input type="file" id="payment-receipt" accept=".jpg,.jpeg,.png,application/pdf" />
+                    <div id="payment-receipt-status" class="payment-receipt-status">Nenhum comprovante salvo.</div>
+                    <button type="button" id="payment-receipt-view" class="btn btn-secondary payment-receipt-open" style="display:none;">
+                      Ver comprovante salvo
+                    </button>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" id="payment-cancel" class="btn btn-secondary">
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+
+                <div class="section-label">Cobrança em lote</div>
+                <div class="form-grid payment-bulk-grid">
+                  <div class="field full">
+                    <label>Chave Pix</label>
+                    <input type="text" id="payment-pix-key" placeholder="Configure a chave Pix na aba Config" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Competência (mês/ano)</label>
+                    <input type="month" id="payment-bulk-competencia" />
+                  </div>
+                  <div class="field">
+                    <label>Valor Financeiro</label>
+                    <input type="number" id="payment-bulk-valor" step="0.01" min="0" />
+                  </div>
+                  <div class="field full payment-bulk-actions">
+                    <button type="button" id="payment-send-all" class="btn btn-primary">
+                      Enviar cobrança para pendentes (vencimento dia 10)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="expense-entry-modal" class="modal-overlay">
+              <div class="modal-card">
+                <div class="modal-header">
+                  <strong>Despesas</strong>
+                  <button type="button" id="expense-close" class="btn btn-secondary">Fechar</button>
+                </div>
+
+                <form id="expense-form" class="form-grid">
+                  <input type="hidden" id="expense-id" />
+                  <div class="field">
+                    <label>Data</label>
+                    <input type="date" id="expense-date" />
+                  </div>
+                  <div class="field">
+                    <label>Categoria</label>
+                    <input type="text" id="expense-category" placeholder="Ex.: Evento, Manutenção, Administrativo" />
+                  </div>
+                  <div class="field full">
+                    <label>Descrição</label>
+                    <input type="text" id="expense-description" placeholder="Descreva a despesa" />
+                  </div>
+                  <div class="field">
+                    <label>Valor</label>
+                    <input type="number" id="expense-value" step="0.01" min="0" />
+                  </div>
+                  <div class="field full">
+                    <label>Observação</label>
+                    <input type="text" id="expense-note" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" id="expense-cancel" class="btn btn-secondary">Cancelar</button>
+                  </div>
+                </form>
+
+                <div class="panel list-panel">
+                  <div class="list-header">
+                    <input type="month" id="expense-filter-month" />
+                    <input type="text" id="expense-filter-category" placeholder="Filtrar por categoria" />
+                  </div>
+                  <div class="list-body" id="expense-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel list-panel">
+              <div class="list-header">
+                <select id="payment-filter-member"></select>
+                <input type="month" id="payment-filter-competencia" />
+              </div>
+              <div id="payment-prepaid-summary" class="payment-prepaid-summary" aria-live="polite"></div>
+              <div class="list-body" id="payment-list"></div>
+            </div>
+            <div id="payment-confirmed-banner" class="payment-confirmed-banner" role="status" aria-live="polite">
+              ✔ Pagamento confirmado com sucesso!
+            </div>
+
+            <div id="payment-status-modal" class="modal-overlay">
+              <div class="modal-card payment-status-modal-card">
+                <div class="modal-header">
+                  <strong>Busca de Mensalidades</strong>
+                  <button type="button" id="payment-status-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <div class="payment-status-content">
+                  <div class="payment-status-toolbar">
+                    <div class="field">
+                      <label>Competência</label>
+                      <input type="month" id="payment-status-competencia" />
+                    </div>
+                    <button type="button" id="payment-status-search-btn" class="btn btn-primary">
+                      Buscar
+                    </button>
+                  </div>
+                  <div id="payment-status-summary" class="payment-status-summary"></div>
+                  <div id="payment-status-results" class="payment-status-results"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="whatsapp-bulk-modal" class="modal-overlay">
+              <div class="modal-card whatsapp-bulk-modal-card">
+                <div class="modal-header">
+                  <strong>Envio de Cobranças no WhatsApp</strong>
+                  <button type="button" id="whatsapp-bulk-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <div class="whatsapp-bulk-content">
+                  <div id="whatsapp-bulk-progress" class="whatsapp-bulk-progress">0/0</div>
+                  <div id="whatsapp-bulk-current" class="whatsapp-bulk-current">Nenhum membro na fila.</div>
+                  <div class="whatsapp-bulk-hint">
+                    Clique em <strong>Abrir Próximo</strong>, envie a mensagem no WhatsApp e volte para abrir o próximo contato.
+                  </div>
+                  <div class="form-actions">
+                    <button type="button" id="whatsapp-bulk-next" class="btn btn-primary">Abrir Próximo</button>
+                    <button type="button" id="whatsapp-bulk-finish" class="btn btn-secondary">Encerrar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VENDAS GRIFE -->
+          <div id="tab-vendas-grife" class="tab-panel">
+            <div class="grife-ml-banner">
+              <div class="grife-ml-banner-title">Grife Roots Store</div>
+              <div class="grife-ml-banner-sub">Ofertas oficiais do motoclube com pagamento por PIX e controle de estoque em tempo real.</div>
+            </div>
+            <div id="grife-featured-panel" class="panel grife-featured-panel">
+              <div class="grife-featured-header">
+                <div class="section-label">Produtos em Destaque</div>
+              </div>
+              <div id="grife-featured-list" class="grife-featured-list"></div>
+            </div>
+            <div id="grife-sale-panel" class="panel">
+              <div id="grife-sale-section-title" class="section-label">Registrar Venda</div>
+              <form id="sale-grife-form" class="form-grid">
+                <input type="hidden" id="sale-grife-id" />
+                <div class="field full">
+                  <label>Produto</label>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <select id="sale-grife-produto" style="flex:2;min-width:130px;"><option value="">-- Selecionar produto --</option></select>
+                    <input type="number" id="sale-grife-quantidade" min="0" step="1" value="1" style="width:64px;" />
+                    <button type="button" id="sale-grife-add-item" class="btn btn-secondary" style="white-space:nowrap;">+ Adicionar</button>
+                  </div>
+                </div>
+                <div class="field full" id="sale-grife-cart-section" style="display:none;">
+                  <label>Itens do Pedido</label>
+                  <div id="sale-grife-cart"></div>
+                  <div id="sale-grife-cart-total" style="text-align:right;font-weight:600;font-size:0.85rem;margin-top:6px;"></div>
+                </div>
+                <div class="field">
+                  <label>Data</label>
+                  <input type="date" id="sale-grife-data" />
+                </div>
+                <div class="field">
+                  <label>Valor Total</label>
+                  <input type="number" id="sale-grife-valor" step="0.01" />
+                </div>
+                <div class="field full" id="sale-grife-pix-section">
+                  <label>QR Code PIX</label>
+                  <div style="display:flex;gap:6px;align-items:stretch;">
+                    <input type="text" id="sale-grife-pix-key" placeholder="Chave PIX (CPF, e-mail, celular, aleatória...)" style="flex:1;white-space:nowrap;overflow-x:auto;text-overflow:clip;font-size:0.78rem;" autocomplete="off" />
+                  </div>
+                  <div id="sale-grife-pix-preview" style="display:none;margin-top:10px;text-align:center;">
+                    <img id="sale-grife-pix-qr-img" src="" alt="QR Code PIX" style="width:160px;height:160px;border:1px solid #333;border-radius:4px;" />
+                    <div style="margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+                      <button type="button" id="sale-grife-pix-copy" class="btn btn-secondary" style="font-size:0.7rem;">Copiar código PIX</button>
+                    </div>
+                    <div id="sale-grife-pix-payload" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Descrição</label>
+                  <input type="text" id="sale-grife-descricao" />
+                </div>
+                <div class="field full">
+                  <label>Comprovante de Pagamento</label>
+                  <input type="file" id="sale-grife-receipt" class="payment-receipt-input" accept=".jpg,.jpeg,.png,application/pdf" />
+                  <div id="sale-grife-receipt-status" class="payment-receipt-status">Nenhum comprovante salvo.</div>
+                  <button type="button" id="sale-grife-receipt-view" class="btn btn-secondary payment-receipt-open" style="display:none;">
+                    Ver comprovante salvo
+                  </button>
+                </div>
+                <div id="sale-grife-status-field" class="field">
+                  <label>Status do Pedido</label>
+                  <select id="sale-grife-status">
+                    <option value="Pendente">Pendente</option>
+                    <option value="Aprovado">Aprovado</option>
+                    <option value="Entregue">Entregue</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar</button>
+                  <button type="button" id="sale-grife-cancel" class="btn btn-secondary">Cancelar</button>
+                </div>
+              </form>
+            </div>
+            <div id="grife-product-panel" class="panel">
+              <div id="grife-product-section-title" class="section-label">Cadastro de Produto</div>
+              <button type="button" id="produto-grife-open" class="btn btn-primary">Cadastrar Produto</button>
+              <div class="list-header" style="margin-top:10px;">
+                <input type="text" id="produto-grife-search" placeholder="Buscar produto por nome, descricao ou tamanho" />
+                <select id="produto-grife-stock-filter">
+                  <option value="">Todos os estoques</option>
+                  <option value="in-stock">Com estoque</option>
+                  <option value="low-stock">Baixo estoque (ate 3)</option>
+                  <option value="out-of-stock">Sem estoque</option>
+                </select>
+                <select id="produto-grife-sort">
+                  <option value="name-asc">Nome (A-Z)</option>
+                  <option value="name-desc">Nome (Z-A)</option>
+                  <option value="price-asc">Preco (menor-maior)</option>
+                  <option value="price-desc">Preco (maior-menor)</option>
+                  <option value="stock-asc">Estoque (menor-maior)</option>
+                  <option value="stock-desc">Estoque (maior-menor)</option>
+                </select>
+              </div>
+              <div id="grife-product-summary" class="list-item-sub" style="margin:8px 0 2px 0;"></div>
+              <div class="list-body" id="produto-grife-list"></div>
+            </div>
+            <div class="panel list-panel">
+              <div class="list-header">
+                <input type="month" id="sale-grife-filter-mes" />
+                <select id="sale-grife-filter-status">
+                  <option value="">Todos os status</option>
+                  <option value="Pendente">Pendente</option>
+                  <option value="Aprovado">Aprovado</option>
+                  <option value="Entregue">Entregue</option>
+                </select>
+                <input type="text" id="sale-grife-filter-search" placeholder="Buscar por produto, descricao ou solicitante" />
+                <button type="button" id="sale-grife-export-csv" class="btn btn-secondary">Exportar CSV</button>
+              </div>
+              <div id="sale-grife-summary" class="list-item-sub" style="margin:8px 2px 2px;"></div>
+              <div class="list-body" id="sale-grife-list"></div>
+            </div>
+
+            <div id="produto-grife-modal" class="modal-overlay">
+              <div class="modal-card">
+                <div class="modal-header">
+                  <strong>Cadastro de Produto</strong>
+                  <button type="button" id="produto-grife-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <form id="produto-grife-form" class="form-grid">
+                  <input type="hidden" id="produto-grife-id" />
+                  <div class="field">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="produto-grife-nome" />
+                  </div>
+                  <div class="field">
+                    <label>Preço (R$)</label>
+                    <input type="number" id="produto-grife-preco" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label>Tamanho</label>
+                    <select id="produto-grife-tamanho">
+                      <option value="">Selecione</option>
+                      <option>PP</option>
+                      <option>P</option>
+                      <option>M</option>
+                      <option>G</option>
+                      <option>GG</option>
+                      <option>XG</option>
+                      <option>XGG</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Estoque</label>
+                    <input type="number" id="produto-grife-estoque" min="0" step="1" value="0" />
+                  </div>
+                  <div class="field" style="display:flex;align-items:flex-end;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                      <input type="checkbox" id="produto-grife-destaque" />
+                      <span>Produto em destaque</span>
+                    </label>
+                  </div>
+                  <div class="field full">
+                    <label>Descrição</label>
+                    <input type="text" id="produto-grife-descricao" />
+                  </div>
+                  <div class="field full">
+                    <label>Imagem do Produto 1</label>
+                    <input type="file" id="produto-grife-imagem-1" accept="image/*" />
+                  </div>
+                  <div class="field full">
+                    <label>Imagem do Produto 2</label>
+                    <input type="file" id="produto-grife-imagem-2" accept="image/*" />
+                  </div>
+                  <div class="field full" style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <img id="produto-grife-imagem-preview-1" alt="Prévia da imagem 1 do produto" style="width:222px;height:222px;object-fit:cover;border-radius:4px;border:1px solid #333;display:none;" />
+                    <img id="produto-grife-imagem-preview-2" alt="Prévia da imagem 2 do produto" style="width:222px;height:222px;object-fit:cover;border-radius:4px;border:1px solid #333;display:none;" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+                    <button type="button" id="produto-grife-cancel" class="btn btn-secondary">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div id="grife-gallery-modal" class="modal-overlay">
+              <div class="modal-card grife-gallery-modal-card">
+                <div class="modal-header">
+                  <strong id="grife-gallery-title">Produto</strong>
+                  <button type="button" id="grife-gallery-close" class="btn btn-secondary">Fechar</button>
+                </div>
+                <div class="grife-gallery-content">
+                  <div class="grife-gallery-main-wrap">
+                    <button type="button" id="grife-gallery-prev" class="btn btn-secondary grife-gallery-nav" aria-label="Imagem anterior">◀</button>
+                    <img id="grife-gallery-main-image" class="grife-gallery-main-image" alt="Imagem do produto" />
+                    <button type="button" id="grife-gallery-next" class="btn btn-secondary grife-gallery-nav" aria-label="Próxima imagem">▶</button>
+                  </div>
+                  <div id="grife-gallery-thumbs" class="grife-gallery-thumbs"></div>
+                  <div class="grife-gallery-actions">
+                    <button type="button" id="grife-gallery-buy" class="btn btn-primary">Comprar</button>
+                    <button type="button" id="grife-gallery-add-cart" class="btn btn-secondary">Adicionar ao carrinho</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VENDAS PUB -->
+          <div id="tab-vendas-pub" class="tab-panel">
+            <div class="panel">
+              <h3>Registrar venda</h3>
+              <form id="sale-pub-form" class="form-grid">
+                <input type="hidden" id="sale-pub-id" />
+                <div class="field">
+                  <label for="sale-pub-data">Data</label>
+                  <input type="date" id="sale-pub-data" required />
+                </div>
+                <div class="field">
+                  <label for="sale-pub-payment">Forma de pagamento</label>
+                  <select id="sale-pub-payment" required>
+                    <option value="">Selecione</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão">Cartão</option>
+                    <option value="Fiado">Fiado</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="sale-pub-product">Produto do cardápio</label>
+                  <select id="sale-pub-product">
+                    <option value="">Selecione um produto cadastrado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sale-pub-quantity">Quantidade</label>
+                  <input type="number" id="sale-pub-quantity" min="1" step="1" value="1" />
+                </div>
+                <div class="field">
+                  <label>&nbsp;</label>
+                  <button type="button" id="sale-pub-add-product" class="btn btn-secondary">Adicionar produto</button>
+                </div>
+                <div class="field full">
+                  <label for="sale-pub-description">Observação da venda (opcional)</label>
+                  <input type="text" id="sale-pub-description" maxlength="160" />
+                </div>
+                <div id="sale-pub-cart" class="field full" aria-live="polite"></div>
+                <div id="sale-pub-total" class="field full"><strong>Total: R$ 0,00</strong></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar venda</button>
+                  <button type="button" id="sale-pub-cancel" class="btn btn-secondary">Limpar</button>
+                </div>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Cardápio e estoque</h3>
+              <form id="pub-product-form" class="form-grid">
+                <input type="hidden" id="pub-product-id" />
+                <div class="field">
+                  <label for="pub-product-name">Produto</label>
+                  <input type="text" id="pub-product-name" maxlength="100" required />
+                </div>
+                <div class="field">
+                  <label for="pub-product-price">Preço unitário (R$)</label>
+                  <input type="number" id="pub-product-price" min="0.01" step="0.01" required />
+                </div>
+                <div class="field">
+                  <label for="pub-product-stock">Estoque inicial/atual</label>
+                  <input type="number" id="pub-product-stock" min="0" step="1" value="0" required />
+                </div>
+                <div class="field">
+                  <label><input type="checkbox" id="pub-product-active" checked /> Disponível para venda</label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar produto</button>
+                  <button type="button" id="pub-product-cancel" class="btn btn-secondary">Limpar</button>
+                </div>
+              </form>
+              <div id="pub-product-list" class="list-body" aria-live="polite"></div>
+            </div>
+            <div class="panel">
+              <h3>Fechamento de caixa</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="pub-close-date">Data do caixa</label>
+                  <input type="date" id="pub-close-date" required />
+                </div>
+                <div id="pub-close-summary" class="field full" aria-live="polite"></div>
+                <div class="field">
+                  <label for="pub-close-cash">Dinheiro contado (R$)</label>
+                  <input type="number" id="pub-close-cash" min="0" step="0.01" required />
+                </div>
+                <div class="field">
+                  <label for="pub-close-pix">Pix conferido (R$)</label>
+                  <input type="number" id="pub-close-pix" min="0" step="0.01" required />
+                </div>
+                <div class="field">
+                  <label for="pub-close-card">Cartão conferido (R$)</label>
+                  <input type="number" id="pub-close-card" min="0" step="0.01" required />
+                </div>
+                <div class="form-actions">
+                  <button type="button" id="pub-close-save" class="btn btn-primary">Registrar fechamento</button>
+                </div>
+                <div id="pub-close-history" class="field full"></div>
+              </div>
+            </div>
+            <div class="panel list-panel">
+              <h3>Vendas registradas</h3>
+              <div class="list-header">
+                <label>Mês <input type="month" id="sale-pub-filter-mes" /></label>
+                <label>De <input type="date" id="sale-pub-filter-from" /></label>
+                <label>Até <input type="date" id="sale-pub-filter-to" /></label>
+                <label>Produto/descrição <input type="search" id="sale-pub-filter-search" placeholder="Buscar venda" /></label>
+              </div>
+              <div id="sale-pub-summary" class="list-item" aria-live="polite"></div>
+              <div class="list-body" id="sale-pub-list"></div>
+            </div>
+          </div>
+
+          <!-- RELATÓRIOS (SEPARADO) -->
+          <div id="tab-relatorios" class="tab-panel">
+            <div class="panel reports-panel">
+              <div class="report-block">
+                <div class="report-title">Resumo Mensalidade (mês/ano)</div>
+                <div class="report-filters">
+                  <input type="month" id="report-mensalidade-mes" />
+                </div>
+                <div class="report-body" id="report-mensalidade-body"></div>
+              </div>
+
+              <div class="report-block">
+                <div class="report-title">Resumo Grife &amp; Pub (mês/ano)</div>
+                <div class="report-filters">
+                  <input type="month" id="report-vendas-mes" />
+                </div>
+                <div class="report-body" id="report-vendas-body"></div>
+              </div>
+
+              <div class="report-block">
+                <div class="report-title">Resumo Despesas (mês/ano)</div>
+                <div class="report-filters">
+                  <input type="month" id="report-despesas-mes" />
+                </div>
+                <div class="report-body" id="report-despesas-body"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONFIGURAÇÕES / BRASÃO -->
+          <div id="tab-config" class="tab-panel">
+            <div class="panel config-panel">
+              <button type="button" id="config-open-users" class="btn btn-secondary">
+                Usuários
+              </button>
+              <button type="button" id="config-open-hq" class="btn btn-secondary">
+                Cadastro de Sedes
+              </button>
+              <button type="button" id="config-open-pix" class="btn btn-secondary">
+                Chave Pix
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="user-management-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Usuários</strong>
+        <button type="button" id="user-management-close" class="btn btn-secondary">Fechar</button>
+      </div>
+      <form id="user-form" class="form-grid">
+        <input type="hidden" id="user-id" />
+        <div class="field">
+          <label>Usuário</label>
+          <input type="text" id="user-username" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input type="password" id="user-password" />
+        </div>
+        <div class="field">
+          <label>Confirmar senha</label>
+          <input type="password" id="user-password-confirm" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <button type="button" id="user-cancel" class="btn btn-secondary">
+            Cancelar
+          </button>
+        </div>
+      </form>
+      <div style="padding:0.5rem 0 0.25rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" id="btn-sync-member-users" class="btn btn-secondary" style="font-size:0.75rem;">
+          Sincronizar Usuários de Membros
+        </button>
+        <span id="sync-member-users-status" style="font-size:0.75rem;color:var(--muted,#888);"></span>
+      </div>
+      <div class="panel list-panel">
+        <div class="list-body" id="user-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hq-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 980px;">
+      <div class="modal-header">
+        <strong>Cadastro de Sedes</strong>
+        <button type="button" id="hq-modal-close" class="btn btn-secondary">Fechar</button>
+      </div>
+      <form id="hq-form" class="form-grid">
+        <input type="hidden" id="hq-id" />
+        <div class="field">
+          <label>Nome da Sede <span style="color:red">*</span></label>
+          <input type="text" id="hq-nome" required placeholder="Ex.: Sede Centro" />
+        </div>
+        <div class="field">
+          <label>Responsável</label>
+          <input type="text" id="hq-responsavel" placeholder="Nome do responsável" />
+        </div>
+        <div class="field full">
+          <label>Endereço</label>
+          <input type="text" id="hq-endereco" placeholder="Rua, número, bairro" />
+        </div>
+        <div class="field">
+          <label>Cidade</label>
+          <input type="text" id="hq-cidade" />
+        </div>
+        <div class="field">
+          <label>Estado</label>
+          <input type="text" id="hq-estado" maxlength="2" placeholder="UF" />
+        </div>
+        <div class="field">
+          <label>CEP</label>
+          <input type="text" id="hq-cep" placeholder="00000-000" />
+        </div>
+        <div class="field">
+          <label>Contato</label>
+          <input type="text" id="hq-contato" placeholder="Telefone ou WhatsApp" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Salvar Sede</button>
+          <button type="button" id="hq-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+      <div class="panel list-panel" style="margin-top: 10px;">
+        <div class="list-body" id="hq-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="config-pix-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <strong>Chave PIX</strong>
+        <button type="button" id="config-pix-close" class="btn btn-secondary">Fechar</button>
+      </div>
+      <div style="padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="field full">
+          <label>Chave PIX (usada em Mensalidade e Grife)</label>
+          <input type="text" id="config-pix-key" placeholder="CPF, e-mail, celular ou chave aleatória" />
+        </div>
+        <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+          <button type="button" id="config-save-pix" class="btn btn-primary">Salvar Chave PIX</button>
+          <button type="button" id="config-pix-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<footer class="page-credit">
+    <!--by
+    <a href="https://www.instagram.com/rafael.aguilar101" target="_blank" rel="noopener noreferrer">
+      ME Bode
+    </a>
+  </footer>
+
+  <!-- Modal Redefinir Senha -->
+  <div id="reset-password-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width:380px">
+      <div class="modal-header">
+        <strong id="reset-password-modal-title">Redefinir Senha</strong>
+        <button type="button" id="reset-password-close" class="btn btn-secondary">Fechar</button>
+      </div>
+      <div style="padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="field">
+          <label>Nova Senha</label>
+          <input type="password" id="reset-password-new" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label>Confirmar Nova Senha</label>
+          <input type="password" id="reset-password-confirm" autocomplete="new-password" />
+        </div>
+        <p id="reset-password-error" style="color:var(--danger,#e74c3c);font-size:0.8rem;margin:0;"></p>
+        <div style="display:flex;gap:0.5rem;justify-content:flex-end">
+          <button type="button" id="reset-password-save" class="btn btn-primary">Salvar</button>
+          <button type="button" id="reset-password-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Permissões do Usuário -->
+  <div id="user-grants-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width:420px">
+      <div class="modal-header">
+        <strong id="user-grants-modal-title">Permissões</strong>
+        <button type="button" id="user-grants-close" class="btn btn-secondary">Fechar</button>
+      </div>
+      <div style="padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+        <p style="font-size:0.8rem;color:var(--text-muted,#888);margin:0 0 0.25rem">
+          Selecione as funções de administrador liberadas para este usuário:
+        </p>
+        <div id="user-grants-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.5rem;justify-content:flex-end">
+          <button type="button" id="user-grants-save" class="btn btn-primary">Salvar</button>
+          <button type="button" id="user-grants-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

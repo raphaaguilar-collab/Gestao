@@ -1,0 +1,43 @@
+{
+  "name": "gestao-motoclube-mysql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de gestao do motoclube com persistencia MySQL",
+  "main": "server.js",
+  "scripts": {
+    "clean:next": "node -e \"const fs=require('fs');try{fs.rmSync('.next',{recursive:true,force:true,maxRetries:10,retryDelay:200});}catch(e){console.warn('Aviso: nao foi possivel limpar .next, continuando.');}\"",
+    "dev": "npm run clean:next && next dev --webpack",
+    "dev:next": "next dev --webpack",
+    "dev:local": "node local-dev-server.js",
+    "dev:turbo": "next dev --turbo",
+    "dev:api": "node server.js",
+    "build": "next build",
+    "start": "next start",
+    "start:next": "next start",
+    "start:local": "node local-dev-server.js",
+    "start:api": "node server.js",
+    "test": "node --test test/**/*.test.js",
+    "db:migrate-local": "node db/migrate-to-local.js",
+    "db:setup": "node db/setup.js",
+    "db:migrate-payments": "node db/migrate_payments.js"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.10.2",
+    "@supabase/supabase-js": "^2.105.1",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "next": "^16.2.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "jsdom": "^29.1.1",
+    "typescript": "^6.0.3"
+  }
+}
